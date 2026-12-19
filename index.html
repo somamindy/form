@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فرم شناخت نیاز و طراحی مسیر توانمندسازی</title>
+<style>
+:root{--bg:#f5f2ec;--ink:#1d2a2e;--mute:#5f6d71;--line:#ddd6c8;--card:#fff;--acc:#1f6f6b;--acc2:#e6f1ef;--warn:#b4531f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn","Vazir","Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.9;font-size:16px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 90px}
+header.top{padding:18px 4px 6px}
+h1{font-size:1.35rem;margin:0 0 4px;line-height:1.6}
+.sender{font-weight:700;font-size:1.05rem}
+.about{color:var(--mute);font-size:.9rem}
+.help{color:var(--mute);font-size:.85rem;margin-top:4px}
+.help a{color:var(--acc)}
+button.big{font-size:1.1rem;min-height:56px;width:100%}
+details.fb{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.track{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.card h2{font-size:1.1rem;margin:0 0 6px}
+.sec-note{color:var(--mute);font-size:.9rem;margin:0 0 6px}
+.q-num{display:inline-block;min-width:2em;color:var(--acc);font-weight:700}
+.q-text{font-weight:700;margin:0 0 4px}
+.hint{color:var(--mute);font-size:.88rem;margin:0 0 8px}
+.grp{font-weight:700;color:var(--acc);margin:14px 0 2px;padding-top:10px;border-top:1px dashed var(--line)}
+.flabel{font-size:.93rem;color:var(--mute);margin:10px 0 4px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;flex-wrap:wrap}
+.opt:has(input:checked){border-color:var(--acc);background:var(--acc2)}
+.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.opt span{flex:1;min-width:40%}
+.opt .oth{flex:1 1 100%;display:none;margin-top:2px}
+.opt:has(input:checked) .oth{display:block}
+input[type=text],textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.cnt{font-size:.82rem;color:var(--mute);margin-top:4px}
+.cnt.over{color:var(--warn)}
+.legend{font-size:.85rem;color:var(--mute);background:#faf8f3;border-radius:10px;padding:8px 10px;margin:6px 0 10px}
+.row{padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.pills{display:flex;gap:6px;margin-top:6px}
+.pill{flex:1;position:relative}
+.pill input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pill span{display:block;text-align:center;padding:9px 0;border:1.5px solid var(--line);border-radius:10px;font-weight:700;background:#fff}
+.pill input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(245,242,236,.96);border-top:1px solid var(--line);padding:10px 14px;backdrop-filter:blur(6px)}
+.nav .in{max-width:720px;margin:0 auto;display:flex;gap:10px}
+button{font:inherit;cursor:pointer;border-radius:11px;padding:12px 16px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:700;min-height:48px}
+button.main{background:var(--acc);color:#fff;flex:1}
+button.ghost{border-color:var(--line);color:var(--mute);font-weight:400}
+button:disabled{opacity:.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.steps{margin:8px 0 0;padding-right:20px}
+.steps li{margin:4px 0}
+ol.steps{list-style-type:persian}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ok{color:var(--acc);font-weight:700;min-height:1.6em}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--mute)}
+pre{white-space:pre-wrap;word-break:break-word;background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:.85rem;max-height:340px;overflow:auto;direction:rtl;text-align:right}
+.foot{color:var(--mute);font-size:.82rem;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 id="title"></h1>
+    <div class="sender" id="sender"></div>
+    <div class="about" id="about"></div>
+    <div class="help" id="help"></div>
+  </header>
+  <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><div class="meta"><span id="stepTxt"></span><span id="timeTxt"></span></div></div>
+  <main id="app"></main>
+  <div class="foot">پاسخ‌های شما فقط روی همین دستگاه ذخیره می‌شود و تا وقتی خودتان ارسال نکنید، جایی نمی‌رود.</div>
+</div>
+<div class="nav"><div class="in">
+  <button class="ghost" id="back">قبلی</button>
+  <button class="main" id="next">شروع</button>
+</div></div>
+
+<script>
+/* ===== تنظیمات: فقط این بخش را ویرایش کنید ===== */
+const CONFIG = {
+  title: "فرم شناخت نیاز و طراحی مسیر توانمندسازی",
+  sender: "سمیه حسینی‌زنوزی",
+  about: "کارشناس ارشد مهندسی کامپیوتر، گرایش هوش مصنوعی و رباتیکز",
+  telegram: "SomaMindy",   // آی‌دی تلگرام بدون @
+  phone: "09901296612",    // برای نمایش به عنوان راه کمک
+  whatsapp: "",            // اختیاری
+  email: ""                // اختیاری
+};
+/* ================================================ */
+
+const FREQ=["روزانه","هفتگی","ماهانه","گاهی"];
+const DUR=["کمتر از ۱۵ دقیقه","۱۵ تا ۶۰ دقیقه","۱ تا ۳ ساعت","بیش از ۳ ساعت"];
+const TRAITS=["تکراری است","زمان‌بر است","دشوار است","مستعد خطاست","به اطلاعات زیادی نیاز دارد","کیفیت خروجی ثابت نیست","مشکلی ندارد، فقط می‌خواهم بهتر شود"];
+const RISK=["تأثیر کم","تأثیر متوسط","تأثیر زیاد (سلامت، حقوقی، مالی یا آبرو)"];
+const S=(k,opts,o={})=>({k,t:"single",opts,...o});
+const M=(k,opts,max,o={})=>({k,t:"multi",opts,max:max||0,...o});
+const T=(k,label,o={})=>({k,t:"text",label,...o});
+
+const taskFields=["الف","ب","ج"].flatMap((L,i)=>{const p="q8"+i,g="کار "+L;return[
+  T(p+"n","نام کوتاه کار",{group:g,line:true}),
+  S(p+"f",FREQ,{label:"تکرار",group:g}),
+  S(p+"d",DUR,{label:"زمان هر بار",group:g}),
+  M(p+"t",TRAITS,0,{label:"ویژگی‌ها (چند گزینه)",group:g}),
+  S(p+"r",RISK,{label:"اگر در این کار خطا رخ دهد",group:g})];});
+
+const SKILLS=["کار با رایانه یا گوشی و مدیریت فایل‌ها","ایمیل و پیام‌رسانی حرفه‌ای","جست‌وجوی مؤثر و ارزیابی منابع","نرم‌افزارهای اداری (متن، جدول، ارائه)","تحلیل داده و کار با جدول","تولید محتوا (متن، تصویر، ویدئو)","استفاده از ابزارهای هوش مصنوعی گفت‌وگومحور","نوشتن درخواست مؤثر برای هوش مصنوعی","بررسی درستی خروجی هوش مصنوعی","خودکارسازی کارها و طراحی فرایند","برنامه‌نویسی یا ساخت ابزار","مدیریت شبکه‌های اجتماعی و زمان‌بندی انتشار","سازمان‌دهی پیام‌ها و کانال‌ها","طراحی گرافیکی ساده","خواندن منابع انگلیسی"];
+
+const SEC=[
+{title:"درباره شما",time:"۳ دقیقه",qs:[
+ {t:"کدام جمله به نیاز شما نزدیک‌تر است؟",hint:"حداکثر ۲ گزینه",f:[M("q0",["می‌خواهم چیزی را یاد بگیرم","می‌خواهم کار یا فرایندم بهتر، سریع‌تر یا منظم‌تر شود","می‌خواهم ابزار یا سیستمی برایم ساخته یا راه‌اندازی شود","می‌خواهم برای مسیر شخصی‌ام (مثل شناخت خود) منابع علمی، کتاب و کمک فناوری پیدا کنم","می‌خواهم فعالیت یا پروژه تازه‌ای را شروع کنم","مطمئن نیستم؛ کمک کنید روشن کنم"],2,{other:1})]},
+ {t:"نقش اصلی شما",f:[S("q1",["شاغل در سازمان یا مؤسسه","فعال مستقل (فریلنسر، دارای مطب یا دفتر)","صاحب کسب‌وکار یا مدیر","دانشجو یا پژوهشگر","معلم یا مدرس","در حال تغییر مسیر یا جست‌وجوی کار"],{other:1})]},
+ {t:"حوزه فعالیت شما",f:[S("q2",["سلامت و درمان","آموزش و پژوهش","فروش، بازاریابی و بازرگانی","فناوری و نرم‌افزار","حقوقی، مالی و حسابداری","مهندسی، ساخت و تولید","هنر، رسانه و تولید محتوا","مدیریت و امور اداری","خدمات"],{other:1}),T("q2b","عنوان دقیق شغل یا تخصص",{line:true})]},
+ {t:"سابقه کار",f:[S("q3",["کمتر از ۲ سال","۲ تا ۵ سال","۵ تا ۱۰ سال","۱۰ تا ۲۰ سال","بیش از ۲۰ سال","در حال حاضر کار نمی‌کنم"])]},
+ {t:"با چند نفر همکاری مستقیم دارید؟",f:[S("q4",["تنها کار می‌کنم","۱ تا ۵ نفر","۶ تا ۲۰ نفر","بیش از ۲۰ نفر"])]},
+ {t:"درباره نحوه انجام کارتان چه کسی تصمیم می‌گیرد؟",f:[S("q5",["خودم","خودم، با تأیید دیگران","بیشتر دیگران یا سازمان","بسته به کار فرق می‌کند"])]},
+ {t:"منابع آموزشی را به چه زبانی می‌توانید بخوانید؟",hint:"چند گزینه",f:[M("q6",["فارسی","انگلیسی ساده","انگلیسی در حد خوب"],0,{other:1})]}
+]},
+{title:"کارهای اصلی شما",time:"۷ دقیقه",qs:[
+ {t:"کدام نوع کارها بخش مهمی از فعالیت شماست؟",hint:"هر تعداد که لازم است",f:[M("q7",["ارتباط با مراجعان، مشتریان یا مخاطبان","نوشتن (ایمیل، گزارش، مستندات)","مطالعه و جست‌وجوی اطلاعات","پژوهش و تحلیل داده","آموزش و تدریس","تولید محتوا (متن، تصویر، ویدئو)","برنامه‌ریزی و مدیریت کارها یا تیم","ثبت و پیگیری اطلاعات و مدارک","امور مالی و حسابداری","بازاریابی و فروش","ارزیابی و تصمیم‌گیری تخصصی","طراحی، ساخت یا تولید","امور اداری و پیگیری","یادگیری و به‌روز ماندن","مدیریت شبکه‌های اجتماعی و انتشار محتوا","جمع‌آوری، دسته‌بندی و پیگیری پیام‌ها"],0,{other:1})]},
+ {t:"سه کاری را که بیشترین زمان یا انرژی شما را می‌گیرند توصیف کنید",hint:"اگر کمتر از سه کار دارید، همان‌ها را پر کنید.",f:taskFields}
+]},
+{title:"مسائل و اولویت‌ها",time:"۵ دقیقه",qs:[
+ {t:"بزرگ‌ترین چالش‌های شما در کار",hint:"حداکثر ۳ گزینه",f:[M("q9",["کمبود زمان","حجم زیاد کارهای تکراری","دسترسی به اطلاعات معتبر","تحلیل و تصمیم‌گیری","کیفیت نوشته یا محتوا","ناآشنایی با ابزارهای مناسب","نبود فرایند منظم","هماهنگی و ارتباط","به‌روز ماندن با تغییرات","ایده‌هایی که اجرا نمی‌شوند","نظم‌دادن به پیام‌ها، محتوا یا اطلاعات","هزینه"],3,{other:1})]},
+ {t:"علت اصلی مهم‌ترین چالش از نظر شما چیست؟",f:[S("q10",["نمی‌دانم چطور انجام دهم (دانش یا مهارت)","می‌دانم، اما زمان یا انرژی ندارم","ابزار مناسب ندارم یا نمی‌شناسم","روش و فرایند مشخصی ندارم","به تخصص یا نیروی دیگری نیاز دارد","قانون یا سیاست محل کار محدودم می‌کند","نمی‌دانم"])]},
+ {t:"برای حل آن قبلاً چه کرده‌اید؟",f:[M("q11",["کاری نکرده‌ام","جست‌وجو و مطالعه","شرکت در دوره","از همکاران یا دوستان پرسیدم","ابزار یا نرم‌افزار امتحان کردم","از هوش مصنوعی کمک گرفتم","از مشاور یا متخصص کمک گرفتم"],0,{other:1}),S("q11r",["حل شد","تا حدی حل شد","حل نشد","هنوز تلاشی نکرده‌ام"],{label:"نتیجه"})]},
+ {t:"اگر این مسائل حل شود، مهم‌ترین نتیجه چه خواهد بود؟",hint:"حداکثر ۲ گزینه",f:[M("q12",["صرفه‌جویی در زمان","دقت بیشتر و خطای کمتر","کیفیت بهتر کار یا خدمت","رشد درآمد یا فعالیت","آرامش و کاهش فشار","فرصت برای کارهای جدید","رشد و یادگیری شخصی"],2,{other:1})]},
+ {t:"سه ماه بعد از شروع، از کدام نشانه می‌فهمید مسیر موفق بوده است؟",f:[M("q13",["کاری را که قبلاً نمی‌توانستم انجام می‌دهم","زمان یک کار مشخص کمتر شده (حدود ۲۵٪)","زمان یک کار مشخص کمتر شده (حدود ۵۰٪)","زمان یک کار مشخص کمتر شده (بیشتر از ۵۰٪)","خطاهایم کمتر شده","خدمت یا محصول تازه‌ای شروع کرده‌ام","درآمد یا مراجعانم بیشتر شده","اعتمادبه‌نفس و استقلالم بیشتر شده"],0,{other:1})]}
+]},
+{title:"توانایی‌های فعلی شما",time:"۷ دقیقه",note:"این بخش امتحان نیست؛ فقط نقطه شروع درست را مشخص می‌کند.",qs:[
+ {t:"سطح خود را در هر مورد مشخص کنید",f:[{k:"q14",t:"matrix",rows:SKILLS,levels:["۰","۱","۲","۳","۴"],legend:"۰ = نمی‌شناسم · ۱ = شنیده‌ام · ۲ = با راهنمایی انجام می‌دهم · ۳ = مستقل انجام می‌دهم · ۴ = می‌توانم به دیگران آموزش دهم"}]},
+ {t:"از کدام ابزارهای هوش مصنوعی تاکنون استفاده کرده‌اید؟",f:[M("q15",["ChatGPT","Claude","Gemini","Copilot","Perplexity","DeepSeek","ابزارهای تصویر، صدا یا ویدئو","ابزارهای ترجمه","ابزارهای یادداشت‌برداری","نرم‌افزارهای تخصصی حوزه کاری خودم","هیچ‌کدام"],0,{other:1})]},
+ {t:"برای کارهایتان از چه ابزار یا روشی، غیر از هوش مصنوعی، استفاده می‌کنید؟",f:[M("q15b",["جدول و صفحه‌گسترده","نرم‌افزار مدیریت کار و پروژه","ابزار زمان‌بندی و انتشار در شبکه‌های اجتماعی","ابزار طراحی گرافیکی","پیام‌رسان‌ها و کانال‌ها","نرم‌افزار تخصصی حوزه کاری خودم","کاغذ و دفترچه یادداشت","ابزار خاصی استفاده نمی‌کنم"],0,{other:1})]},
+ {t:"چقدر از ابزارهای هوش مصنوعی استفاده می‌کنید؟",f:[S("q16",["هرگز","چند بار امتحان کرده‌ام","ماهی چند بار","هفته‌ای چند بار","تقریباً هر روز"])]},
+ {t:"در صورت استفاده، برای چه کارهایی؟",f:[M("q17",["جست‌وجو و مطالعه","نوشتن و ویرایش","ترجمه","خلاصه‌سازی","تحلیل داده","ایده‌پردازی","برنامه‌نویسی","ساخت تصویر یا ویدئو","پاسخ به مراجعان یا مشتریان","استفاده نکرده‌ام"],0,{other:1})]},
+ {t:"چه مشکلاتی با آن‌ها تجربه کرده‌اید؟",f:[M("q18",["پاسخ نادرست یا ساختگی","پاسخ کلی و سطحی","نمی‌دانم چطور بپرسم","فارسی ضعیف است","نگرانی از محرمانگی","هر بار باید زمینه را از اول توضیح دهم","نمی‌دانم کدام ابزار مناسب است","دسترسی یا هزینه","مشکلی نداشته‌ام","استفاده نکرده‌ام"],0,{other:1})]},
+ {t:"چهار پرسش کوتاه برای تعیین نقطه شروع",hint:"در هر پرسش یک گزینه. اگر مطمئن نیستید، «نمی‌دانم» را بزنید.",f:[
+  S("q19a",["اگر روان است، قابل اعتماد است","در موضوعات مهم با منبع معتبر بررسی می‌کنم","همان سؤال را دوباره می‌پرسم؛ اگر پاسخ مشابه بود، درست است","نمی‌دانم"],{label:"الف) یک ابزار هوش مصنوعی پاسخی روان و مطمئن داده است. بهترین واکنش کدام است؟"}),
+  S("q19b",["کوتاه‌ترین سؤال ممکن را می‌پرسم","هدف، زمینه و قالب خروجی مطلوب را توضیح می‌دهم","حتماً فقط به انگلیسی می‌پرسم","نمی‌دانم"],{label:"ب) برای گرفتن نتیجه بهتر از یک ابزار گفت‌وگومحور، کدام کار مؤثرتر است؟"}),
+  S("q19c",["مشکلی ندارد، اطلاعات را کامل وارد می‌کنم","اطلاعات هویتی را حذف می‌کنم و سیاست‌های محل کار را رعایت می‌کنم","اگر ابزار پولی باشد، اطلاعات کامل را وارد می‌کنم","نمی‌دانم"],{label:"ج) می‌خواهید درباره یک پرونده مراجع یا مشتری از ابزار آنلاین کمک بگیرید. کدام درست‌تر است؟"}),
+  S("q19d",["هر بار از اول می‌نویسم","یک قالب یا دستور ثابت می‌سازم، ذخیره می‌کنم و به‌مرور بهترش می‌کنم","نمی‌شود آن را بهتر کرد","نمی‌دانم"],{label:"د) کاری دارید که هر روز با قالب مشابه تکرار می‌شود. کدام روش منطقی‌تر است؟"})]}
+]},
+{title:"اهداف و حوزه‌های رشد",time:"۴ دقیقه",qs:[
+ {t:"در پایان مسیر دوست دارید بتوانید چه کارهایی انجام دهید؟",hint:"حداکثر ۴ گزینه",f:[M("q20",["کارهای تکراری را سریع‌تر یا خودکار انجام دهم","پژوهش و جست‌وجوی دقیق‌تر داشته باشم","متن و محتوای باکیفیت تولید کنم","داده را تحلیل کنم و بهتر تصمیم بگیرم","ارتباط بهتری با مراجعان یا مشتریان داشته باشم","به دیگران آموزش بدهم","دستیار یا ابزار اختصاصی برای کارم بسازم","خدمت، پروژه یا کسب‌وکار جدیدی راه بیندازم","زمان و کارهایم را بهتر مدیریت کنم","دانش و یادداشت‌هایم را منظم کنم","از فناوری امن و مسئولانه استفاده کنم","پیام‌ها و محتوا را منظم کنم و در کانال‌های مختلف منتشر کنم","منابع علمی و کتاب معتبر برای مسیر شخصی‌ام پیدا کنم و از فناوری در آن کمک بگیرم"],4,{other:1})]},
+ {t:"کدام حوزه‌ها برای یادگیری برایتان جذاب است؟",hint:"چند گزینه",f:[M("q21",["شناخت مبانی هوش مصنوعی","هوش مصنوعی در کارهای روزمره","گفت‌وگو و نوشتن درخواست مؤثر","پژوهش و ارزیابی منابع","مهارت‌های دیجیتال و نرم‌افزاری","تحلیل داده","تولید محتوا","خودکارسازی و طراحی فرایند","ساخت ابزار یا دستیار اختصاصی","مدیریت دانش","ارتباطات و مهارت‌های حرفه‌ای","مدیریت و کارآفرینی","اخلاق، حریم خصوصی و ریسک","مدیریت شبکه‌های اجتماعی و بازاریابی محتوا","برندینگ و فروش","منابع علمی و کتاب برای شناخت خود و موضوعات شخصی","نمی‌دانم، پیشنهاد بدهید"],0,{other:1,otherLabel:"مهارت تخصصی رشته خودم / سایر"})]},
+ {t:"هدف شما کدام است؟",f:[S("q22",["استفاده مؤثر از ابزارهای موجود","طراحی روش و فرایند اختصاصی برای خودم","ساخت ابزار، دستیار یا محصول","به‌تدریج هر سه","نمی‌دانم"])]},
+ {t:"پروژه یا فعالیت مشخصی دارید که بخواهید در این مسیر پیش ببرید؟",f:[S("q23",["بله","ندارم","نمی‌دانم"]),T("q23b","اگر بله، کوتاه توضیح دهید")]}
+]},
+{title:"شرایط و شیوه همراهی و یادگیری",time:"۴ دقیقه",qs:[
+ {t:"هفته‌ای چقدر می‌توانید برای یادگیری و تمرین وقت بگذارید؟",f:[S("q24",["حدود ۱ ساعت","۱ تا ۳ ساعت","۳ تا ۵ ساعت","۵ تا ۱۰ ساعت","بیش از ۱۰ ساعت"])]},
+ {t:"معمولاً چقدر به برنامه‌های یادگیری خود پایبند می‌مانید؟",f:[S("q25",["تقریباً همیشه","بیشتر اوقات","گاهی","به‌ندرت"])]},
+ {t:"چه زمان‌هایی برای یادگیری مناسب‌ترند؟",f:[M("q26",["صبح","ظهر","عصر","شب","آخر هفته"])]},
+ {t:"آخرین بار که مهارت تازه‌ای یاد گرفتید، چه چیزی بیشترین کمک را کرد؟",hint:"حداکثر ۲ گزینه",f:[M("q27",["مثال واقعی","آموزش گام‌به‌گام","تمرین روی کار واقعی خودم","ویدئو","متن یا جزوه","مربی یا همراه","آزمون و خطا","چیزی به یاد نمی‌آورم"],2)]},
+ {t:"کدام ساختار را ترجیح می‌دهید؟",f:[S("q28",["از مبانی تا مباحث پیشرفته","شروع از مسئله واقعی و یادگیری حین حل آن","ترکیبی از هر دو","نمی‌دانم"])]},
+ {t:"در شروع، چه قالبی از کمک برایتان مناسب‌تر است؟",f:[M("q29",["جزوه","راهنمای گام‌به‌گام","ویدئو","محتوای صوتی","تمرین و کاربرگ","چک‌لیست و قالب آماده","پروژه عملی","جلسه آنلاین یا حضوری","تصویر و اینفوگرافیک","مثال و داستان","بازی یا تمرین تعاملی","جلسه توجیهی برای شروع","ابزار یا دستیار آماده"])]},
+ {t:"دستگاه و اینترنت شما",f:[S("q30a",["گوشی","لپ‌تاپ یا رایانه","هر دو"],{label:"دستگاه اصلی"}),S("q30b",["پایدار","ضعیف یا قطع و وصل","گاهی به محتوای آفلاین نیاز دارم"],{label:"اینترنت"})]},
+ {t:"دسترسی شما به ابزارهای موردنیاز چگونه است؟",f:[S("q31",["بدون مشکل","گاهی محدودیت دارم (دسترسی، پرداخت یا زبان)","محدودیت جدی دارم و به راهکار جایگزین نیاز دارم","نمی‌دانم"])]},
+ {t:"سیاست محل کار شما درباره استفاده از هوش مصنوعی چیست؟",f:[S("q32",["مجاز است","محدود یا ممنوع است","نمی‌دانم","ربطی ندارد"])]},
+ {t:"بودجه ماهانه شما برای ابزارها",f:[S("q33",["فعلاً هیچ","کم","متوسط","محدودیت خاصی ندارم"])]}
+]},
+{title:"داده، حریم خصوصی و ریسک",time:"۲ دقیقه",qs:[
+ {t:"کدام اطلاعات در کار شما نباید وارد ابزارهای آنلاین شود؟",f:[M("q34",["هویت مراجعان، بیماران یا مشتریان","اطلاعات پزشکی و درمانی","اطلاعات مالی","اسناد حقوقی و قراردادها","اسرار تجاری","اطلاعات کارکنان","مورد خاصی ندارم","نمی‌دانم"])]},
+ {t:"آیا کار شما قوانین یا اخلاق حرفه‌ای مشخصی دارد که باید رعایت شود؟",f:[S("q35",["بله، سخت‌گیرانه","تا حدی","خیر","نمی‌دانم"])]}
+]},
+{title:"نگرش و استقلال",time:"۴ دقیقه",qs:[
+ {t:"نگرش شما به هوش مصنوعی چیست؟",f:[S("q36",["مشتاقم","علاقه‌مندم، اما با احتیاط","بی‌طرفم","نگرانم","اعتماد ندارم"])]},
+ {t:"بزرگ‌ترین نگرانی شما چیست؟",hint:"حداکثر ۲ گزینه",f:[M("q37",["از دست رفتن شغل یا نقش من","خطای ابزار","محرمانگی اطلاعات","وابستگی به ابزار","پیچیدگی یادگیری","هزینه","مسائل اخلاقی و قانونی","نگرانی خاصی ندارم"],2)]},
+ {t:"در پایان می‌خواهم بتوانم بدون راهنمایی این کارها را انجام دهم:",f:[M("q38",["ابزار مناسب را انتخاب کنم","درخواست مؤثر بنویسم","خروجی را بررسی و اصلاح کنم","تشخیص بدهم چه زمانی به متخصص نیاز دارم","ابزار جدید را خودم یاد بگیرم","قالب یا فرایند تکرارپذیر بسازم","به همکارانم آموزش بدهم","مسئله تازه‌ای را خودم حل کنم"])]},
+ {t:"وقتی با ابزار یا مسئله ناآشنا روبه‌رو می‌شوید، معمولاً اولین کارتان چیست؟",f:[S("q39",["جست‌وجو در اینترنت","پرسیدن از یک ابزار هوشمند","پرسیدن از یک آدم باتجربه","دیدن آموزش ویدئویی","آزمون و خطا","کنارش می‌گذارم"])]},
+ {t:"بعد از پایان مسیر چه پشتیبانی‌ای می‌خواهید؟",f:[M("q40",["پشتیبانی لازم نیست","گاهی پاسخ به سؤال‌هایم","مرور ماهانه پیشرفت","مشاوره برای پروژه‌های مشخص","به‌روزرسانی محتوا","مشاوره تخصصی در حوزه کاری خودم","همراهی مستمر (منتورینگ) در طول مسیر"])]}
+]},
+{title:"نمونه کار و پایان",time:"۵ دقیقه",qs:[
+ {t:"یک کار واقعی را که دوست دارید در این مسیر رویش کار کنیم معرفی کنید",hint:"بدون اطلاعات شناسایی‌کننده. اگر الان نمی‌خواهید بنویسید، یک گزینه را انتخاب کنید.",f:[S("q41",["همین‌جا می‌نویسم","بعداً جداگانه می‌فرستم","فعلاً ندارم؛ در مصاحبه توضیح می‌دهم"]),T("q41a","کار چیست؟"),T("q41b","ورودی: با چه اطلاعاتی شروع می‌شود؟"),T("q41c","خروجی: در پایان چه چیزی تحویل می‌شود؟"),T("q41d","نتیجه خوب از نظر شما چه شکلی است؟")]},
+ {t:"نمونه‌ای از یک خروجی خوب و یک خروجی ضعیف از کار خودتان دارید؟",hint:"اختیاری",f:[S("q42",["بعداً جداگانه می‌فرستم","ندارم"])]},
+ {t:"موضوع یا نیاز دیگری هست که نپرسیده‌ایم؟",hint:"اختیاری",f:[T("q43","")]}
+]}
+];
+
+/* ===== منطق ===== */
+const KEY="needs-form-v1";
+let A={},step=0;
+try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);A=o.A||{};step=o.step||0}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({A,step}))}catch(e){}};
+const $=s=>document.querySelector(s);
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+
+let qn=0;SEC.forEach(s=>s.qs.forEach(q=>q.n=++qn));
+const TOTAL=SEC.length+1;
+
+function renderField(f){
+  const box=h("div",{});
+  if(f.t==="text"){
+    if(f.label)box.append(h("div",{class:"flabel"},f.label));
+    const el=f.line?h("input",{type:"text"}):h("textarea",{});
+    el.value=A[f.k]||"";
+    el.addEventListener("input",()=>{A[f.k]=el.value;save()});
+    box.append(el);return box;
+  }
+  if(f.t==="matrix"){
+    box.append(h("div",{class:"legend"},f.legend));
+    A[f.k]=A[f.k]||{};
+    f.rows.forEach((r,i)=>{
+      const row=h("div",{class:"row"},h("div",{},r));
+      const pills=h("div",{class:"pills"});
+      f.levels.forEach((lv,j)=>{
+        const id=f.k+"_"+i+"_"+j;
+        const inp=h("input",{type:"radio",name:f.k+"_"+i,id});
+        inp.checked=A[f.k][i]===j;
+        inp.addEventListener("change",()=>{A[f.k][i]=j;save()});
+        pills.append(h("label",{class:"pill",for:id},inp,h("span",{},lv)));
+      });
+      row.append(pills);box.append(row);
+    });
+    return box;
+  }
+  if(f.label)box.append(h("div",{class:"flabel"},f.label));
+  const multi=f.t==="multi";
+  const opts=f.opts.concat(f.other?["سایر"]:[]);
+  const list=h("div",{class:"opts"});
+  const cnt=multi&&f.max?h("div",{class:"cnt"}):null;
+  const upd=()=>{if(cnt){const n=(A[f.k]||[]).length;cnt.textContent="انتخاب‌شده: "+fa(n)+" از "+fa(f.max);cnt.classList.toggle("over",n>=f.max)}};
+  opts.forEach((o,i)=>{
+    const id=f.k+"_"+i;
+    const isO=f.other&&i===opts.length-1;
+    const inp=h("input",{type:multi?"checkbox":"radio",name:f.k,id});
+    inp.checked=multi?(A[f.k]||[]).includes(o):A[f.k]===o;
+    const lab=h("label",{class:"opt",for:id},inp,h("span",{},isO&&f.otherLabel?f.otherLabel:o));
+    if(isO){
+      const t=h("input",{type:"text",class:"oth",placeholder:"بنویسید"});
+      t.value=A[f.k+"__o"]||"";
+      t.addEventListener("input",()=>{A[f.k+"__o"]=t.value;save()});
+      t.addEventListener("click",e=>e.preventDefault());
+      lab.append(t);
+    }
+    inp.addEventListener("change",()=>{
+      if(multi){
+        let cur=A[f.k]||[];
+        if(inp.checked){
+          if(f.max&&cur.length>=f.max){inp.checked=false;if(cnt){cnt.classList.add("over")}return}
+          cur=cur.concat(o);
+        }else cur=cur.filter(x=>x!==o);
+        A[f.k]=cur;
+      }else A[f.k]=o;
+      save();upd();
+    });
+    list.append(lab);
+  });
+  box.append(list);if(cnt){box.append(cnt);upd()}
+  return box;
+}
+
+function renderIntro(app){
+  app.append(h("div",{class:"card"},
+    h("h2",{},"راهنمای تکمیل"),
+    h("p",{class:"sec-note"},"این فرم برای شناخت نیاز شما و طراحی یک مسیر اختصاصی (یادگیری، بهبود کار، ساخت ابزار یا همراهی) تکمیل می‌شود و حدود ۳۰ دقیقه زمان می‌برد. بیشتر پاسخ‌ها گزینه‌ای است."),
+    h("ul",{class:"steps"},
+      h("li",{},"پاسخ درست یا غلط وجود ندارد. «نمی‌دانم» هم پاسخ معتبری است."),
+      h("li",{},"هر جا گزینه مناسب نبود، «سایر» را انتخاب و توضیح بدهید."),
+      h("li",{},"پاسخ‌ها خودکار ذخیره می‌شود؛ می‌توانید بعداً ادامه بدهید."),
+      h("li",{},"این فرم برای شناخت نیاز و طراحی مسیر است و جایگزین مشاوره پزشکی یا درمانی نیست."),
+      h("li",{},"لطفاً اطلاعات محرمانه یا هویتی افراد (مراجعان، بیماران، مشتریان) و اسناد حساس را ننویسید.")),
+  ));
+  const nm=T("name","نام یا نام مستعار (اختیاری)",{line:true});
+  const ct=T("contact","راه ارتباط (اختیاری)",{line:true});
+  app.append(h("div",{class:"card"},renderField(nm),renderField(ct)));
+}
+
+function renderSection(app,idx){
+  const s=SEC[idx];
+  app.append(h("div",{class:"card"},h("h2",{},"بخش "+fa(idx+1)+": "+s.title),h("p",{class:"sec-note"},"حدود "+s.time+(s.note?" · "+s.note:""))));
+  s.qs.forEach(q=>{
+    const c=h("div",{class:"card"},h("p",{class:"q-text"},h("span",{class:"q-num"},fa(q.n)+"."),q.t));
+    if(q.hint)c.append(h("p",{class:"hint"},q.hint));
+    let lastG=null;
+    q.f.forEach(f=>{
+      if(f.group&&f.group!==lastG){c.append(h("div",{class:"grp"},f.group));lastG=f.group}
+      c.append(renderField(f));
+    });
+    app.append(c);
+  });
+}
+
+/* ===== خروجی ===== */
+const allFields=()=>SEC.flatMap(s=>s.qs.flatMap(q=>q.f));
+function otherTxt(f){return "سایر: "+((A[f.k+"__o"]||"").trim()||"—")}
+function val(f){
+  const v=A[f.k];
+  if(f.t==="text")return(v||"").trim()||"—";
+  if(f.t==="single")return!v?"—":(v==="سایر"?otherTxt(f):v);
+  if(f.t==="multi")return!v||!v.length?"—":v.map(x=>x==="سایر"?otherTxt(f):x).join("، ");
+  if(f.t==="matrix"){return f.rows.map((r,i)=>r+": "+(v&&v[i]!=null?f.levels[v[i]]:"—")).join("\n      ")}
+}
+function done(f){
+  const v=A[f.k];
+  if(f.t==="text")return!!(v&&v.trim());
+  if(f.t==="matrix")return!!v&&Object.keys(v).length>0;
+  if(f.t==="multi")return!!v&&v.length>0;
+  return!!v;
+}
+function unanswered(){
+  let n=0,tot=0;
+  SEC.forEach(s=>s.qs.forEach(q=>{const main=q.f.filter(f=>f.t!=="text"||q.f.length===1);tot++;if(!main.some(done)&&!q.f.some(done))n++}));
+  return{n,tot};
+}
+function buildText(compact){
+  const L=[];
+  L.push(CONFIG.title);
+  L.push("نام: "+((A.name||"").trim()||"—")+"  |  راه ارتباط: "+((A.contact||"").trim()||"—")+"  |  تاریخ: "+new Date().toLocaleDateString("fa-IR"));
+  SEC.forEach((s,i)=>{
+    const blk=[];
+    s.qs.forEach(q=>{
+      const fs=q.f.filter(f=>!compact||done(f));
+      if(!fs.length)return;
+      blk.push("",fa(q.n)+". "+q.t);
+      fs.forEach(f=>{
+        const pre=(f.group?f.group+" — ":"")+(f.label?f.label+": ":"");
+        blk.push("   "+(pre?pre+val(f):"→ "+val(f)));
+      });
+    });
+    if(blk.length)L.push("","════ بخش "+fa(i+1)+": "+s.title+" ════",...blk);
+  });
+  if(!compact)L.push("","──── کد ماشینی (برای تحلیل؛ دست نزنید) ────",JSON.stringify({v:1,a:A}));
+  return L.join("\n");
+}
+
+function copyText(t){
+  return(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{
+    const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.append(ta);ta.select();
+    let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();if(!ok)throw new Error("copy");
+  });
+}
+
+function renderFinish(app){
+  const u=unanswered();
+  const text=buildText(false),short=buildText(true);
+  const nm=(A.name||"").trim().replace(/\s+/g,"-");
+  const fname="پاسخ-فرم"+(nm?"-"+nm:"")+".txt";
+  const msg=h("div",{class:"ok"});
+  const flash=t=>{msg.textContent=t};
+  const tg=CONFIG.telegram;
+  const fb=h("details",{class:"fb"});
+  const send=async()=>{
+    try{
+      const file=new File([text],fname,{type:"text/plain"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:"پاسخ‌های فرم شناخت نیاز"});
+        flash("ممنون! اگر فایل را در چت فرستادید، کار تمام است.");
+        return;
+      }
+    }catch(e){
+      if(e&&e.name==="AbortError"){flash("ارسال لغو شد. هر وقت خواستید دوباره دکمه را بزنید.");return}
+    }
+    if(navigator.share){
+      try{await navigator.share({title:"پاسخ‌های فرم شناخت نیاز",text:short});flash("ممنون! اگر پیام را فرستادید، کار تمام است.");return}
+      catch(e){if(e&&e.name==="AbortError"){flash("ارسال لغو شد. هر وقت خواستید دوباره دکمه را بزنید.");return}}
+    }
+    let ok=true;try{await copyText(short)}catch(e){ok=false}
+    flash(ok?"پاسخ‌ها کپی شد. حالا پیام‌رسان دلخواهتان را باز کنید، در چت با من متن را بچسبانید (Paste) و بفرستید.":"روی این دستگاه ارسال خودکار ممکن نبود. از بخش «اگر ارسال نشد» استفاده کنید.");
+    fb.open=true;
+  };
+  fb.append(h("summary",{},"اگر ارسال نشد"));
+  const al=h("div",{class:"acts"});
+  al.append(h("button",{onclick:()=>copyText(short).then(()=>flash("کپی شد. حالا در چت بچسبانید و بفرستید.")).catch(()=>flash("کپی انجام نشد؛ متن را از پایین دستی کپی کنید."))},"کپی پاسخ‌ها"));
+  al.append(h("button",{onclick:()=>{try{const b=new Blob([text],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname;document.body.append(a);a.click();a.remove();flash("فایل ساخته شد؛ آن را برای من بفرستید.")}catch(e){flash("دانلود انجام نشد؛ از «کپی پاسخ‌ها» استفاده کنید.")}}},"دانلود فایل متنی"));
+  if(tg)al.append(h("button",{onclick:()=>{copyText(short).catch(()=>{});window.open("https://t.me/"+tg,"_blank")}},"کپی و باز کردن تلگرام"));
+  if(CONFIG.whatsapp)al.append(h("button",{onclick:()=>{copyText(short).catch(()=>{});window.open("https://wa.me/"+CONFIG.whatsapp,"_blank")}},"کپی و باز کردن واتس‌اپ"));
+  if(CONFIG.email)al.append(h("button",{onclick:()=>{copyText(short).catch(()=>{});location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("پاسخ "+CONFIG.title)+"&body="+encodeURIComponent("پاسخ‌ها را اینجا بچسبانید (Paste).")}},"کپی و باز کردن ایمیل"));
+  fb.append(al,h("details",{},h("summary",{},"دیدن متنی که ارسال می‌شود"),h("pre",{},short)));
+  app.append(h("div",{class:"card"},
+    h("h2",{},"پایان؛ فقط یک قدم مانده"),
+    h("p",{class:"sec-note"},u.n?("حدود "+fa(u.n)+" سؤال از "+fa(u.tot)+" بی‌پاسخ مانده است. می‌توانید با دکمه «قبلی» برگردید و کامل‌شان کنید، یا همین‌طور بفرستید."):"همه سؤال‌ها پاسخ داده شده است. ممنون از وقتی که گذاشتید."),
+    h("p",{},"دکمه زیر را بزنید. در منویی که باز می‌شود، پیام‌رسان دلخواهتان (تلگرام، واتس‌اپ، بله، ایتا، روبیکا یا هر برنامه دیگر) را انتخاب کنید و پاسخ‌ها را برای من بفرستید."),
+    h("div",{class:"sec-note"},"گیرنده: ",CONFIG.sender||"",(tg||CONFIG.phone?" — ":""),(tg?["آی‌دی در همه پیام‌رسان‌ها ",h("bdi",{},"@"+tg)]:""),(tg&&CONFIG.phone?" · ":""),(CONFIG.phone?["شماره ",h("bdi",{},fa(CONFIG.phone))]:"")),
+    h("button",{class:"main big",onclick:send},"ارسال پاسخ‌ها"),
+    msg,fb,
+    h("div",{style:"margin-top:16px"},h("button",{class:"ghost",onclick:()=>{if(confirm("همه پاسخ‌ها پاک شود و فرم از ابتدا شروع شود؟")){A={};step=0;save();render()}}},"پاک کردن پاسخ‌ها و شروع دوباره"))
+  ));
+}
+
+function render(){
+  const app=$("#app");app.innerHTML="";
+  if(step===0)renderIntro(app);
+  else if(step<=SEC.length)renderSection(app,step-1);
+  else renderFinish(app);
+  $("#fill").style.width=(step/TOTAL*100)+"%";
+  $("#stepTxt").textContent=step===0?"شروع":(step>SEC.length?"پایان":"بخش "+fa(step)+" از "+fa(SEC.length));
+  $("#timeTxt").textContent=step>0&&step<=SEC.length?"حدود "+SEC[step-1].time:"";
+  $("#back").style.visibility=step===0?"hidden":"visible";
+  $("#next").textContent=step===0?"شروع":(step===SEC.length?"پایان و ارسال":(step>SEC.length?"بازگشت به ابتدا":"بعدی"));
+  $("#next").style.display=step>SEC.length?"none":"";
+  window.scrollTo(0,0);save();
+}
+$("#next").addEventListener("click",()=>{step++;render()});
+$("#back").addEventListener("click",()=>{if(step>0){step--;render()}});
+$("#title").textContent=CONFIG.title;
+if(CONFIG.sender)$("#sender").textContent=CONFIG.sender;
+if(CONFIG.about)$("#about").textContent=CONFIG.about;
+{const hp=$("#help"),bits=[];
+ if(CONFIG.telegram)bits.push(h("a",{href:"https://t.me/"+CONFIG.telegram,target:"_blank",rel:"noopener"},"آی‌دی من در همه پیام‌رسان‌ها: ",h("bdi",{},"@"+CONFIG.telegram)));
+ if(CONFIG.phone)bits.push(h("a",{href:"tel:"+CONFIG.phone},"تلفن: ",h("bdi",{},fa(CONFIG.phone))));
+ if(bits.length){hp.append("اگر در تکمیل فرم مشکلی داشتید: ");bits.forEach((b,i)=>{if(i)hp.append(" · ");hp.append(b)})}}
+render();
+</script>
+</body>
+</html>
